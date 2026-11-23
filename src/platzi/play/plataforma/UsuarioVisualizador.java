@@ -1,6 +1,6 @@
 package platzi.play.plataforma;
 
-import platzi.play.contenido.Live;
+import platzi.play.contenido.ShortPeli;
 import java.time.LocalDateTime;
 
 public class UsuarioVisualizador {
@@ -18,9 +18,9 @@ public class UsuarioVisualizador {
         this.fechaRegistro = LocalDateTime.now();
     }
 
-    public void ver (Live live) {
+    public void ver (ShortPeli pelicula) {
         System.out.println(this.nombre + " está viendo ..." );
-        live.reproducir();
+        pelicula.reproducir();
     }
 
     public String getNombre() {
