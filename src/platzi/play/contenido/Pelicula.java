@@ -2,7 +2,7 @@ package platzi.play.contenido;
 
 import java.time.LocalDate;
 
-public class ShortPeli {
+public class Pelicula {
 
     private String titulo;
     private String descripcion;
@@ -12,7 +12,7 @@ public class ShortPeli {
     private double calificacion;
     private boolean disponible;
 
-    public ShortPeli(String titulo, int duracion, String genero, double calificacion) {
+    public Pelicula(String titulo, int duracion, String genero, double calificacion) {
         this.titulo = titulo;
         this.duracion = duracion;
         this.genero = genero;

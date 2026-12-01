@@ -1,43 +1,90 @@
 package platzi.play.plataforma;
 
-import platzi.play.contenido.ShortPeli;
+import platzi.play.contenido.Pelicula;
+import platzi.play.util.ScanenerUtils;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Plataforma {
 
     private String nombre;
-    private List <ShortPeli> contenido;
+    private List <Pelicula> contenido;
 
     public Plataforma(String nombre) {
         this.nombre = nombre;
         this.contenido = new ArrayList<>();
     }
 
-    public void agregar (ShortPeli elemento) {
+    public void agregar (Pelicula elemento) {
         this.contenido.add(elemento);
     }
     public List<String> getTitulos () {
         return this.contenido.stream()
-                .map(ShortPeli::getTitulo)
+                .map(Pelicula::getTitulo)
                 .toList();
     }
 
-    public ShortPeli buscarPorTitulo (String titulo) {
+    public Pelicula buscarPorTitulo (String titulo) {
         return this.contenido.stream()
                 .filter(pelicula -> pelicula.getTitulo().equalsIgnoreCase(titulo))
                 .findFirst()
                 .orElse(null);
     }
 
-    public List<ShortPeli> buscarPorGenero (String genero) {
+    public List<Pelicula> buscarPorGenero (String genero) {
         return this.contenido.stream()
                 .filter(pelicula -> pelicula.getGenero().equalsIgnoreCase(genero))
                 .toList();
     }
 
-    public void eliminarPeli (ShortPeli titulo) {
+    public List<Pelicula> getPopulares (int cantidad) {
+        return contenido.stream()
+                .sorted(Comparator.comparingDouble(Pelicula::getCalificacion).reversed())
+                .limit(cantidad)
+                .toList();
+    }
+    public List<Pelicula> getPopularesFiltradas (double cantidadMin, double cantidadMax) {
+        return contenido.stream()
+                .filter(Pelicula -> Pelicula.getCalificacion() >= cantidadMin && Pelicula.getCalificacion() <= cantidadMax)
+                .sorted(Comparator.comparingDouble(Pelicula::getCalificacion).reversed())
+                .toList();
+    }
+
+    public int getDuracionTotal () {
+        return contenido.stream()
+                .mapToInt(Pelicula::getDuracion)
+                .sum();
+    }
+
+    public List<Pelicula> getDuracionMaxMin (int opcion){
+        int o;
+
+        while (true) {
+            if (opcion == 1 || opcion == 2) {
+                o = opcion;
+                break;
+            } else {
+                int opFallo = ScanenerUtils.capturarEntero("opcion no valida vuelve a intentar");
+                opcion = opFallo;
+            }
+        }
+
+        if (o == 1) {
+            return contenido.stream()
+                    .sorted(Comparator.comparingInt(Pelicula::getDuracion).reversed())
+                    .limit(1)
+                    .toList();
+        }
+        return contenido.stream()
+                .sorted(Comparator.comparingInt(Pelicula::getDuracion))
+                .limit(1)
+                .toList();
+    }
+
+
+    public void eliminarPeli (Pelicula titulo) {
         this.contenido.remove(titulo);
     }
 
@@ -45,7 +92,7 @@ public class Plataforma {
         return nombre;
     }
 
-    public List<ShortPeli> getContenido() {
+    public List<Pelicula> getContenido() {
         return contenido;
     }
 
