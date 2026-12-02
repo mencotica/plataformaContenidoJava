@@ -1,5 +1,7 @@
 package platzi.play.util;
 
+import platzi.play.contenido.Genero;
+
 import java.util.Scanner;
 
 public class ScanenerUtils {
@@ -24,17 +26,37 @@ public class ScanenerUtils {
         return dato;
     }
 
-    public static double capturarDecimal (String mensaje) {
+    public static double capturarDecimal(String mensaje) {
         System.out.println(mensaje + ": ");
 
+        while (true) {
+            String entrada = SCANNER.next().replace(',', '.');
+            SCANNER.nextLine();
 
-        while (!SCANNER.hasNextDouble()) {
-            System.out.println("Dato no aceptado. " + mensaje + ": ");
-            SCANNER.next();
+            try {
+                return Double.parseDouble(entrada);
+            } catch (NumberFormatException e) {
+                System.out.println("Dato no aceptado. " + mensaje + ": ");
+            }
+        }
+    }
+
+
+    public static Genero capturarGenero (String mensaje) {
+        while (true) {
+            System.out.println(mensaje +  "... Opciones: ");
+            for (Genero genero: Genero.values()){
+                System.out.println("-" + genero.name());
+            }
+
+            System.out.println("cual quieres?");
+            String entrada = SCANNER.nextLine();
+            try {
+                return Genero.valueOf(entrada.toUpperCase());
+            }catch (IllegalArgumentException e){
+                System.out.println("Dato no aceptado. " + mensaje + ": " + e.getLocalizedMessage());
+            }
         }
 
-        double dato = SCANNER.nextDouble();
-        SCANNER.nextLine();
-        return dato;
     }
 }

@@ -1,6 +1,8 @@
 package platzi.play;
 
+import platzi.play.contenido.Genero;
 import platzi.play.contenido.Pelicula;
+import platzi.play.excepcion.PeliculaExistenteException;
 import platzi.play.plataforma.Plataforma;
 import platzi.play.util.ScanenerUtils;
 
@@ -44,11 +46,15 @@ public class Main {
             switch (opcionElegida) {
                 case AGREGAR_CONTENIDO -> {
                     String nombre = ScanenerUtils.capturarTexto("Nombre del contenido");
-                    String genero = ScanenerUtils.capturarTexto("a que genero pertenece");
+                    Genero genero = ScanenerUtils.capturarGenero("genero del contenido");
                     int duracion = ScanenerUtils.capturarEntero("duracion del contenido");
                     double calificacion = ScanenerUtils.capturarDecimal("calificacion del contenido");
 
-                    plataforma.agregar(new Pelicula(nombre, duracion, genero, calificacion));
+                    try {
+                        plataforma.agregar(new Pelicula(nombre, duracion, genero, calificacion));
+                    } catch (PeliculaExistenteException e) {
+                        System.out.println(e.getMessage());
+                    }
                 }
                 case MOSTRAR_TODO -> {
                     List<String> titulos = plataforma.getTitulos();
@@ -68,7 +74,7 @@ public class Main {
                 }
 
                 case BUSCAR_GENERO -> {
-                    String generoBuscado = ScanenerUtils.capturarTexto("genero del contenido a buscar");
+                    Genero generoBuscado = ScanenerUtils.capturarGenero("genero del contenido a buscar");
                     List<Pelicula> contenidoPorGenero = plataforma.buscarPorGenero(generoBuscado);
 
                     System.out.println(contenidoPorGenero.size() + " encontrados para el genero " + generoBuscado);
@@ -119,68 +125,68 @@ public class Main {
 
     private static void cargarPeliculas(Plataforma plataforma) {
         // Accion
-        plataforma.agregar(new Pelicula("Gladiator", 155, "Accion", 4.5));
-        plataforma.agregar(new Pelicula("Mad Max: Fury Road", 120, "Accion", 4.4));
-        plataforma.agregar(new Pelicula("John Wick", 101, "Accion", 4.0));
-        plataforma.agregar(new Pelicula("Top Gun: Maverick", 130, "Accion", 4.3));
-        plataforma.agregar(new Pelicula("Operación Cóndor", 130, "Accion", 3.7));
+        plataforma.agregar(new Pelicula("Gladiator", 155, Genero.ACCION, 4.5));
+        plataforma.agregar(new Pelicula("Mad Max: Fury Road", 120, Genero.ACCION, 4.4));
+        plataforma.agregar(new Pelicula("John Wick", 101, Genero.ACCION, 4.0));
+        plataforma.agregar(new Pelicula("Top Gun: Maverick", 130, Genero.ACCION, 4.3));
+        plataforma.agregar(new Pelicula("Operación Cóndor", 130, Genero.ACCION, 3.7));
 
         // Ciencia ficcion
-        plataforma.agregar(new Pelicula("Interstellar", 169, "Ciencia ficcion", 4.8));
-        plataforma.agregar(new Pelicula("Matrix", 136, "Ciencia ficcion", 4.7));
-        plataforma.agregar(new Pelicula("Inception", 148, "Ciencia ficcion", 4.7));
-        plataforma.agregar(new Pelicula("Avatar", 162, "Ciencia ficcion", 4.0));
-        plataforma.agregar(new Pelicula("Dune", 155, "Ciencia ficcion", 4.3));
-        plataforma.agregar(new Pelicula("El Último Código", 120, "Ciencia ficcion", 3.5));
+        plataforma.agregar(new Pelicula("Interstellar", 169, Genero.CIENCIA_FICCION, 4.8));
+        plataforma.agregar(new Pelicula("Matrix", 136, Genero.CIENCIA_FICCION, 4.7));
+        plataforma.agregar(new Pelicula("Inception", 148, Genero.CIENCIA_FICCION, 4.7));
+        plataforma.agregar(new Pelicula("Avatar", 162, Genero.CIENCIA_FICCION, 4.0));
+        plataforma.agregar(new Pelicula("Dune", 155, Genero.CIENCIA_FICCION, 4.3));
+        plataforma.agregar(new Pelicula("El Último Código", 120, Genero.CIENCIA_FICCION, 3.5));
 
         // Comedia
-        plataforma.agregar(new Pelicula("Superbad", 113, "Comedia", 3.8));
-        plataforma.agregar(new Pelicula("Ted", 106, "Comedia", 3.4));
-        plataforma.agregar(new Pelicula("¿Qué pasó ayer?", 100, "Comedia", 3.9));
-        plataforma.agregar(new Pelicula("Risas en la Oficina", 95, "Comedia", 3.2));
+        plataforma.agregar(new Pelicula("Superbad", 113, Genero.COMEDIA, 3.8));
+        plataforma.agregar(new Pelicula("Ted", 106, Genero.COMEDIA, 3.4));
+        plataforma.agregar(new Pelicula("¿Qué pasó ayer?", 100, Genero.COMEDIA, 3.9));
+        plataforma.agregar(new Pelicula("Risas en la Oficina", 95, Genero.COMEDIA, 3.2));
 
         // Terror
-        plataforma.agregar(new Pelicula("It", 135, "Terror", 3.9));
-        plataforma.agregar(new Pelicula("El Conjuro", 112, "Terror", 3.8));
-        plataforma.agregar(new Pelicula("Scream", 111, "Terror", 3.7));
-        plataforma.agregar(new Pelicula("El Resplandor", 146, "Terror", 4.5));
-        plataforma.agregar(new Pelicula("La Sombra del Faro", 110, "Terror", 3.3));
+        plataforma.agregar(new Pelicula("It", 135, Genero.TERROR, 3.9));
+        plataforma.agregar(new Pelicula("El Conjuro", 112, Genero.TERROR, 3.8));
+        plataforma.agregar(new Pelicula("Scream", 111, Genero.TERROR, 3.7));
+        plataforma.agregar(new Pelicula("El Resplandor", 146, Genero.TERROR, 4.5));
+        plataforma.agregar(new Pelicula("La Sombra del Faro", 110, Genero.TERROR, 3.3));
 
         // Drama
-        plataforma.agregar(new Pelicula("Titanic", 195, "Drama", 4.2));
-        plataforma.agregar(new Pelicula("Forrest Gump", 142, "Drama", 4.7));
-        plataforma.agregar(new Pelicula("El Padrino", 175, "Drama", 4.9));
-        plataforma.agregar(new Pelicula("Joker", 122, "Drama", 4.2));
-        plataforma.agregar(new Pelicula("Parasite", 132, "Drama", 4.6));
+        plataforma.agregar(new Pelicula("Titanic", 195, Genero.DRAMA, 4.2));
+        plataforma.agregar(new Pelicula("Forrest Gump", 142, Genero.DRAMA, 4.7));
+        plataforma.agregar(new Pelicula("El Padrino", 175, Genero.DRAMA, 4.9));
+        plataforma.agregar(new Pelicula("Joker", 122, Genero.DRAMA, 4.2));
+        plataforma.agregar(new Pelicula("Parasite", 132, Genero.DRAMA, 4.6));
 
         // Animacion
-        plataforma.agregar(new Pelicula("Coco", 105, "Animacion", 4.6));
-        plataforma.agregar(new Pelicula("Up", 96, "Animacion", 4.4));
-        plataforma.agregar(new Pelicula("Shrek", 90, "Animacion", 4.0));
-        plataforma.agregar(new Pelicula("Toy Story", 81, "Animacion", 4.4));
-        plataforma.agregar(new Pelicula("Encanto", 102, "Animacion", 3.6));
+        plataforma.agregar(new Pelicula("Coco", 105, Genero.ANIMADA, 4.6));
+        plataforma.agregar(new Pelicula("Up", 96, Genero.ANIMADA, 4.4));
+        plataforma.agregar(new Pelicula("Shrek", 90, Genero.ANIMADA, 4.0));
+        plataforma.agregar(new Pelicula("Toy Story", 81, Genero.ANIMADA, 4.4));
+        plataforma.agregar(new Pelicula("Encanto", 102, Genero.ANIMADA, 3.6));
 
         // Fantasia
-        plataforma.agregar(new Pelicula("El Señor de los Anillos", 178, "Fantasia", 4.8));
-        plataforma.agregar(new Pelicula("Harry Potter y la piedra filosofal", 152, "Fantasia", 4.0));
-        plataforma.agregar(new Pelicula("El laberinto del fauno", 118, "Fantasia", 4.3));
+        plataforma.agregar(new Pelicula("El Señor de los Anillos", 178, Genero.FANTASIA, 4.8));
+        plataforma.agregar(new Pelicula("Harry Potter y la piedra filosofal", 152, Genero.FANTASIA, 4.0));
+        plataforma.agregar(new Pelicula("El laberinto del fauno", 118, Genero.FANTASIA, 4.3));
 
         // Romance
-        plataforma.agregar(new Pelicula("Diario de una pasión", 123, "Romance", 3.9));
-        plataforma.agregar(new Pelicula("La La Land", 128, "Romance", 4.0));
-        plataforma.agregar(new Pelicula("Corazones en Bogotá", 105, "Romance", 3.0));
+        plataforma.agregar(new Pelicula("Diario de una pasión", 123, Genero.ROMANCE, 3.9));
+        plataforma.agregar(new Pelicula("La La Land", 128, Genero.ROMANCE, 4.0));
+        plataforma.agregar(new Pelicula("Corazones en Bogotá", 105, Genero.ROMANCE, 3.0));
 
         // Suspenso
-        plataforma.agregar(new Pelicula("Seven", 127, "Suspenso", 4.6));
-        plataforma.agregar(new Pelicula("Memento", 113, "Suspenso", 4.4));
-        plataforma.agregar(new Pelicula("Psicosis", 109, "Suspenso", 4.4));
+        plataforma.agregar(new Pelicula("Seven", 127, Genero.SUSPENSO, 4.6));
+        plataforma.agregar(new Pelicula("Memento", 113, Genero.SUSPENSO, 4.4));
+        plataforma.agregar(new Pelicula("Psicosis", 109, Genero.SUSPENSO, 4.4));
 
         // Documental
-        plataforma.agregar(new Pelicula("Planeta Azul", 85, "Documental", 4.8));
-        plataforma.agregar(new Pelicula("Free Solo", 100, "Documental", 4.1));
+        plataforma.agregar(new Pelicula("Planeta Azul", 85, Genero.DOCUMENTAL, 4.8));
+        plataforma.agregar(new Pelicula("Free Solo", 100, Genero.DOCUMENTAL, 4.1));
 
         // Musical
-        plataforma.agregar(new Pelicula("Grease", 110, "Musical", 3.6));
-        plataforma.agregar(new Pelicula("Mamma Mia!", 108, "Musical", 3.3));
+        plataforma.agregar(new Pelicula("Grease", 110, Genero.MUSICAL, 3.6));
+        plataforma.agregar(new Pelicula("Mamma Mia!", 108, Genero.MUSICAL, 3.3));
     }
 }

@@ -7,12 +7,12 @@ public class Pelicula {
     private String titulo;
     private String descripcion;
     private int duracion;
-    private String genero;
+    private Genero genero;
     private LocalDate fechaEstreno;
     private double calificacion;
     private boolean disponible;
 
-    public Pelicula(String titulo, int duracion, String genero, double calificacion) {
+    public Pelicula(String titulo, int duracion, Genero genero, double calificacion) {
         this.titulo = titulo;
         this.duracion = duracion;
         this.genero = genero;
@@ -26,7 +26,8 @@ public class Pelicula {
 
     public String obtenerFichaTecnica () {
         return titulo + " (" + fechaEstreno.getYear() + ")\n" + "Genero: " + genero +
-                "\nCalificacion: " + calificacion + "/5" ;
+                "\nCalificacion: " + calificacion + "/5"
+                + "Duracion: " + duracion;
     }
 
     public void calificar (double calificacion) {
@@ -51,7 +52,7 @@ public class Pelicula {
         return duracion;
     }
 
-    public String getGenero() {
+    public Genero getGenero() {
         return genero;
     }
 

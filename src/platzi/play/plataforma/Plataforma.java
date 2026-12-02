@@ -1,6 +1,8 @@
 package platzi.play.plataforma;
 
+import platzi.play.contenido.Genero;
 import platzi.play.contenido.Pelicula;
+import platzi.play.excepcion.PeliculaExistenteException;
 import platzi.play.util.ScanenerUtils;
 
 import java.util.ArrayList;
@@ -18,6 +20,12 @@ public class Plataforma {
     }
 
     public void agregar (Pelicula elemento) {
+        Pelicula contenido = this.buscarPorTitulo(elemento.getTitulo());
+
+        if (contenido != null){
+            throw new PeliculaExistenteException(elemento.getTitulo());
+        }
+
         this.contenido.add(elemento);
     }
     public List<String> getTitulos () {
@@ -33,9 +41,9 @@ public class Plataforma {
                 .orElse(null);
     }
 
-    public List<Pelicula> buscarPorGenero (String genero) {
+    public List<Pelicula> buscarPorGenero (Genero genero) {
         return this.contenido.stream()
-                .filter(pelicula -> pelicula.getGenero().equalsIgnoreCase(genero))
+                .filter(pelicula -> pelicula.getGenero().equals(genero))
                 .toList();
     }
 
