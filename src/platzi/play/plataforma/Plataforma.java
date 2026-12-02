@@ -2,21 +2,22 @@ package platzi.play.plataforma;
 
 import platzi.play.contenido.Genero;
 import platzi.play.contenido.Pelicula;
+import platzi.play.contenido.ResumenConetindo;
 import platzi.play.excepcion.PeliculaExistenteException;
 import platzi.play.util.ScanenerUtils;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 public class Plataforma {
 
     private String nombre;
     private List <Pelicula> contenido;
+    private Map <Pelicula, Integer> visualizaciones;
 
     public Plataforma(String nombre) {
         this.nombre = nombre;
         this.contenido = new ArrayList<>();
+        this.visualizaciones = new HashMap<>();
     }
 
     public void agregar (Pelicula elemento) {
@@ -28,9 +29,31 @@ public class Plataforma {
 
         this.contenido.add(elemento);
     }
+
+    public void reproducir (Pelicula contenido) {
+        int conteoActual = visualizaciones.getOrDefault(contenido, 0);
+        System.out.println(contenido.getTitulo() + " ha sido reproducido " + conteoActual + " veces.");
+
+        this.contarVisualizaciones(contenido);
+
+        contenido.reproducir();
+    }
+
+    private void contarVisualizaciones (Pelicula contenido) {
+        int conteoAtual = visualizaciones.getOrDefault(contenido, 0);
+
+        visualizaciones.put(contenido, conteoAtual + 1);
+    }
+
     public List<String> getTitulos () {
         return this.contenido.stream()
                 .map(Pelicula::getTitulo)
+                .toList();
+    }
+
+    public List<ResumenConetindo> getResumen () {
+        return contenido.stream()
+                .map(contenido -> new ResumenConetindo(contenido.getTitulo(), contenido.getDuracion(), contenido.getGenero()))
                 .toList();
     }
 
@@ -53,6 +76,7 @@ public class Plataforma {
                 .limit(cantidad)
                 .toList();
     }
+
     public List<Pelicula> getPopularesFiltradas (double cantidadMin, double cantidadMax) {
         return contenido.stream()
                 .filter(Pelicula -> Pelicula.getCalificacion() >= cantidadMin && Pelicula.getCalificacion() <= cantidadMax)
@@ -90,7 +114,6 @@ public class Plataforma {
                 .limit(1)
                 .toList();
     }
-
 
     public void eliminarPeli (Pelicula titulo) {
         this.contenido.remove(titulo);

@@ -2,11 +2,13 @@ package platzi.play;
 
 import platzi.play.contenido.Genero;
 import platzi.play.contenido.Pelicula;
+import platzi.play.contenido.ResumenConetindo;
 import platzi.play.excepcion.PeliculaExistenteException;
 import platzi.play.plataforma.Plataforma;
 import platzi.play.util.ScanenerUtils;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static final String NOMBRE_PLATAFORMA = "PLATZI PLAY ";
@@ -24,9 +26,10 @@ public class Main {
         final int BUSCAR_GENERO = 4;
         final int VER_POPULARES = 5;
         final int VER_POPULARES_FILTRADAS = 6;
-        final int VER_LARGA_PEQUENA = 7;
-        final int ELIMINAR = 8;
-        final int SALIR = 9;
+        final int REPRODUCIR = 7;
+        final int VER_LARGA_PEQUENA = 8;
+        final int ELIMINAR = 9;
+        final int SALIR = 10;
 
 
         System.out.println("Mas de " + plataforma.getDuracionTotal() + " minutos de contenido! \n");
@@ -39,11 +42,13 @@ public class Main {
                     4 buscar por genero
                     5 ver populares
                     6 ver populares filtradas
-                    7 ver la mas larga o la mas pequeña
-                    8 eliminar
-                    9 salir
+                    7 reproducir
+                    8 ver la mas larga o la mas pequeña
+                    9 eliminar
+                    10 salir
                     """);
             switch (opcionElegida) {
+
                 case AGREGAR_CONTENIDO -> {
                     String nombre = ScanenerUtils.capturarTexto("Nombre del contenido");
                     Genero genero = ScanenerUtils.capturarGenero("genero del contenido");
@@ -56,9 +61,10 @@ public class Main {
                         System.out.println(e.getMessage());
                     }
                 }
+
                 case MOSTRAR_TODO -> {
-                    List<String> titulos = plataforma.getTitulos();
-                    titulos .forEach(System.out::println);
+                    List<ResumenConetindo> contenidosResumidos = plataforma.getResumen();
+                    contenidosResumidos.forEach(contenido -> System.out.println(contenido.toString() + "\n"));
 
                 }
 
@@ -95,6 +101,19 @@ public class Main {
                     List<Pelicula> contenidoPopularFiltrado = plataforma.getPopularesFiltradas(cantidadMin, cantidadMax);
                     contenidoPopularFiltrado.forEach(contenido -> System.out.println(contenido.obtenerFichaTecnica() + "\n"));
                 }
+
+                case REPRODUCIR -> {
+                    String nombre = ScanenerUtils.capturarTexto("Nombre del conetnido a reproducir");
+                    Pelicula contenido = plataforma.buscarPorTitulo(nombre);
+
+                    if (contenido != null) {
+                        plataforma.reproducir(contenido);
+                    } else {
+                        System.out.println(nombre + " no existe");
+                    }
+
+                }
+
                 case VER_LARGA_PEQUENA -> {
                     System.out.println("""
                 1) pelicula mas larga
@@ -104,6 +123,7 @@ public class Main {
                     List<Pelicula> peliculaMasMin = plataforma.getDuracionMaxMin(opcion);
                     peliculaMasMin.forEach(contenido -> System.out.println(contenido.obtenerFichaTecnica()));
                 }
+
                 case ELIMINAR -> {
                     String nombreAEliminar = ScanenerUtils.capturarTexto("nombre del contenido a eliminar");
                     Pelicula contenidoParaEliminar = plataforma.buscarPorTitulo(nombreAEliminar);
